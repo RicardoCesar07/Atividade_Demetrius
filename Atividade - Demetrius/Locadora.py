@@ -78,18 +78,103 @@ while executando:
                 print("Colaborador cadastrado com sucesso.")
 
         elif opcao == "4":
-                # pedir o codigo do cliente e verificar se existe em sistema["clientes"]
-                # pedir o codigo do colaborador e verificar se existe em sistema["colaboradores"]
-                # mostrar os veiculos com quantidade > 0 e pedir o codigo do escolhido
-                # pedir a quantidade de dias
-                # calcular: total_aluguel, seguro (25%), total_locacao
-                # descontos: > 30 dias = 20%, > 15 dias = 10%, > 5 dias = 5%
-                # diminuir a quantidade do veiculo em 1
-                # salvar a locacao em sistema["locacoes"][sistema["prox_locacao"]]
-                # imprimir o comprovante
-                # somar 1 em sistema["prox_locacao"]
-                pass
+                
+                codigo_cliente = int(input("Codigo do cliente: "))
+                if codigo_cliente not in sistema["clientes"]:
+                        print("Cliente nao foi cadastrado.")
+                        continue
 
+                codigo_colaborador = int(input("Codigo do colaborador: "))
+                if codigo_colaborador not in sistema["colaboradores"]:
+                        print("Colaborador nao encontrado")
+                        continue
+
+                print("| Veiculos disponiveis |")
+                tem_disponivel = False
+                for veiculo in sistema["veiculos"].values():
+                        if veiculo["quantidade"] > 0:
+                                tem_disponivel = True
+                                print(f"{veiculo['codigo']} - {veiculo['marca']} {veiculo['modelo']} "
+                                      f"| R$ {veiculo['valor_aluguel']:.2f}/dia "
+                                      f"| Disponiveis: {veiculo['quantidade']}")
+
+                if not tem_disponivel:
+                        print("Nenhum veiculo disponivel no momento.")
+                        continue
+
+                codigo_veiculo = int(input("Codigo do veiculo escolhido: "))
+                if codigo_veiculo not in sistema["veiculos"]:
+                        print("Veiculo inexistente.")
+                        continue
+                if sistema["veiculos"][codigo_veiculo]["quantidade"] <= 0:
+                        print("Veiculo sem estoque.")
+                        continue
+
+                dias = int(input("Quantidade de dias: "))
+                if dias <= 0:
+                        print("A quantidade de dias deve ser maior que zero.")
+                        continue
+
+                cliente = sistema["clientes"][codigo_cliente]
+                colaborador = sistema["colaboradores"][codigo_colaborador]
+                veiculo = sistema["veiculos"][codigo_veiculo]
+
+                valor_unitario = veiculo["valor_aluguel"]
+                total_aluguel = valor_unitario * dias
+                seguro = total_aluguel * 0.25
+                total_locacao = total_aluguel + seguro
+
+                if dias > 30:
+                        percentual_desconto = 0.20
+                elif dias > 15:
+                        percentual_desconto = 0.10
+                elif dias > 5:
+                        percentual_desconto = 0.05
+                else:
+                        percentual_desconto = 0.0
+
+                valor_desconto = total_locacao * percentual_desconto
+                total_final = total_locacao - valor_desconto
+
+                veiculo["quantidade"] -= 1
+
+                numero = sistema["prox_locacao"]
+                sistema["locacoes"][numero] = {
+
+                        "numero": numero,
+                        "cliente": cliente["nome"],
+                        "colaborador": colaborador["nome"],
+                        "codigo_veiculo": veiculo["codigo"],
+                        "placa": veiculo["placa"],
+                        "marca": veiculo["marca"],
+                        "modelo": veiculo["modelo"],
+                        "dias": dias,
+                        "valor_unitario": valor_unitario,
+                        "total_aluguel": total_aluguel,
+                        "seguro": seguro,
+                        "total_locacao": total_locacao,
+                        "percentual_desconto": percentual_desconto,
+                        "valor_desconto": valor_desconto,
+                        "total_final": total_final,
+
+                }
+                sistema["prox_locacao"] += 1
+
+                print("\n ****** COMPROVANTE DE LOCACAO ******")
+                print(f"locacao n: {numero}")
+                print(f"cliente: {cliente['nome']}")
+                print(f"colaborador: {colaborador['nome']}")
+                print(f"veiculo: {veiculo['marca']} {veiculo['modelo']} | Placa: {veiculo['placa']}")
+                print(f"dias: {dias}")
+                print(f"valor unitario (diaria): R$ {valor_unitario:.2f}")
+                print(f"total do aluguel: R$ {total_aluguel:.2f}")
+                print(f"seguro (25%): R$ {seguro:.2f}")
+                print(f"total da locacao: R$ {total_locacao:.2f}")
+                if percentual_desconto > 0:
+                        print(f"desconto ({percentual_desconto * 100:.0f}%): R$ {valor_desconto:.2f}")
+                        print(f"total com desconto: R$ {total_final:.2f}")
+                print("*************************************\n")
+                
         elif opcao == "5":
                 # listar veiculos disponiveis (quantidade > 0)
                 # listar veiculos locados (percorrer sistema["locacoes"])
@@ -104,7 +189,3 @@ while executando:
 
         else:
                 print("Opcao invalida.")
-
-
-
-
