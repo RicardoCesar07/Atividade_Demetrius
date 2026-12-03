@@ -89,7 +89,7 @@ while executando:
                         print("Colaborador nao encontrado")
                         continue
 
-                print("| Veiculos disponiveis |")
+                print("| Vehiculos disponiveis |")
                 tem_disponivel = False
                 for veiculo in sistema["veiculos"].values():
                         if veiculo["quantidade"] > 0:
@@ -99,11 +99,11 @@ while executando:
                                       f"| Disponiveis: {veiculo['quantidade']}")
 
                 if not tem_disponivel:
-                        print("Nenhum veiculo disponivel no momento.")
+                        print("nenhum vehiculo disponivel no momento.")
                         continue
 
-                codigo_veiculo = int(input("Codigo do veiculo escolhido: "))
-                if codigo_veiculo not in sistema["veiculos"]:
+                codigo_veiculo = int(input("codigo do vehiculo escolhido: "))
+                if codigo_veiculo not in sistema["vehiculos"]:
                         print("vehiculo nao existe.")
                         continue
                 if sistema["veiculos"][codigo_veiculo]["quantidade"] <= 0:
