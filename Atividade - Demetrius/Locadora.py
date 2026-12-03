@@ -104,10 +104,10 @@ while executando:
 
                 codigo_veiculo = int(input("Codigo do veiculo escolhido: "))
                 if codigo_veiculo not in sistema["veiculos"]:
-                        print("Veiculo inexistente.")
+                        print("vehiculo nao existe.")
                         continue
                 if sistema["veiculos"][codigo_veiculo]["quantidade"] <= 0:
-                        print("Veiculo sem estoque.")
+                        print("vehiculo nao tem estoque.")
                         continue
 
                 dias = int(input("Quantidade de dias: "))
@@ -118,7 +118,6 @@ while executando:
                 cliente = sistema["clientes"][codigo_cliente]
                 colaborador = sistema["colaboradores"][codigo_colaborador]
                 veiculo = sistema["veiculos"][codigo_veiculo]
-
                 valor_unitario = veiculo["valor_aluguel"]
                 total_aluguel = valor_unitario * dias
                 seguro = total_aluguel * 0.25
