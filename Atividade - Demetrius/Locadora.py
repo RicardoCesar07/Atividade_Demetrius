@@ -1,3 +1,5 @@
+import functions
+
 sistema = {
 
         "veiculos": {},
@@ -103,7 +105,7 @@ while executando:
                         continue
 
                 codigo_veiculo = int(input("codigo do vehiculo escolhido: "))
-                if codigo_veiculo not in sistema["vehiculos"]:
+                if codigo_veiculo not in sistema["veiculos"]:
                         print("vehiculo nao existe.")
                         continue
                 if sistema["veiculos"][codigo_veiculo]["quantidade"] <= 0:
@@ -118,22 +120,9 @@ while executando:
                 cliente = sistema["clientes"][codigo_cliente]
                 colaborador = sistema["colaboradores"][codigo_colaborador]
                 veiculo = sistema["veiculos"][codigo_veiculo]
+
                 valor_unitario = veiculo["valor_aluguel"]
-                total_aluguel = valor_unitario * dias
-                seguro = total_aluguel * 0.25
-                total_locacao = total_aluguel + seguro
-
-                if dias > 30:
-                        percentual_desconto = 0.20
-                elif dias > 15:
-                        percentual_desconto = 0.10
-                elif dias > 5:
-                        percentual_desconto = 0.05
-                else:
-                        percentual_desconto = 0.0
-
-                valor_desconto = total_locacao * percentual_desconto
-                total_final = total_locacao - valor_desconto
+                calculo = functions.calcular_locacao(valor_unitario, dias)
 
                 veiculo["quantidade"] -= 1
 
@@ -149,12 +138,12 @@ while executando:
                         "modelo": veiculo["modelo"],
                         "dias": dias,
                         "valor_unitario": valor_unitario,
-                        "total_aluguel": total_aluguel,
-                        "seguro": seguro,
-                        "total_locacao": total_locacao,
-                        "percentual_desconto": percentual_desconto,
-                        "valor_desconto": valor_desconto,
-                        "total_final": total_final,
+                        "total_aluguel": calculo["total_aluguel"],
+                        "seguro": calculo["seguro"],
+                        "total_locacao": calculo["total_locacao"],
+                        "percentual_desconto": calculo["percentual_desconto"],
+                        "valor_desconto": calculo["valor_desconto"],
+                        "total_final": calculo["total_final"],
 
                 }
                 sistema["prox_locacao"] += 1
@@ -166,12 +155,12 @@ while executando:
                 print(f"veiculo: {veiculo['marca']} {veiculo['modelo']} | Placa: {veiculo['placa']}")
                 print(f"dias: {dias}")
                 print(f"valor unitario (diaria): R$ {valor_unitario:.2f}")
-                print(f"total do aluguel: R$ {total_aluguel:.2f}")
-                print(f"seguro (25%): R$ {seguro:.2f}")
-                print(f"total da locacao: R$ {total_locacao:.2f}")
-                if percentual_desconto > 0:
-                        print(f"desconto ({percentual_desconto * 100:.0f}%): R$ {valor_desconto:.2f}")
-                        print(f"total com desconto: R$ {total_final:.2f}")
+                print(f"total do aluguel: R$ {calculo['total_aluguel']:.2f}")
+                print(f"seguro (25%): R$ {calculo['seguro']:.2f}")
+                print(f"total da locacao: R$ {calculo['total_locacao']:.2f}")
+                if calculo["percentual_desconto"] > 0:
+                        print(f"desconto ({calculo['percentual_desconto'] * 100:.0f}%): R$ {calculo['valor_desconto']:.2f}")
+                        print(f"total com desconto: R$ {calculo['total_final']:.2f}")
                 print("*************************************\n")
                 
         elif opcao == "5":
