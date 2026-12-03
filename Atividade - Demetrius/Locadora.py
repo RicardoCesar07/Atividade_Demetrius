@@ -164,12 +164,65 @@ while executando:
                 print("*************************************\n")
                 
         elif opcao == "5":
-                # listar veiculos disponiveis (quantidade > 0)
-                # listar veiculos locados (percorrer sistema["locacoes"])
-                # listar dados de todos os clientes
-                # somar: total de locacoes, total de seguros, valor final com descontos
-                # imprimir tudo
-                pass
+
+                print("\n========== RELATORIO DA LOCADORA ==========")
+                print("\n--- Veiculos disponiveis ---")
+                encontrou_veiculo = False
+
+                for veiculo in sistema["veiculos"].values():
+                        if veiculo["quantidade"] > 0:
+                          encontrou_veiculo = True
+                        print(
+                                f"Codigo: {veiculo['codigo']} | "
+                                f"{veiculo['marca']} {veiculo['modelo']} | "
+                                f"Placa: {veiculo['placa']} | "
+                                f"Disponiveis: {veiculo['quantidade']} | "
+                                f"Diaria: R$ {veiculo['valor_aluguel']:.2f}"
+                        )
+
+                if encontrou_veiculo == False:
+                        print("Nenhum veiculo disponivel.")
+
+                print("\n--- Veiculos locados ---")
+
+                if sistema["locacoes"]:
+
+                        print("\n--- Veiculos locados ---")
+
+                        for locacao in sistema["locacoes"].values():
+                                print(
+                                        f"Locacao {locacao['numero']} | "
+                                        f"{locacao['marca']} {locacao['modelo']} | "
+                                        f"Placa: {locacao['placa']} | "
+                                        f"Cliente: {locacao['cliente']} | "
+                                        f"Colaborador: {locacao['colaborador']} | "
+                                        f"Dias: {locacao['dias']} | "
+                                        f"Total final: R$ {locacao['total_final']:.2f}"
+                                )
+
+                        total_locacoes = 0
+                        total_seguros = 0
+                        total_descontos = 0
+                        total_final = 0
+
+                        for locacao in sistema["locacoes"].values():
+                                total_locacoes += locacao["total_locacao"]
+                                total_seguros += locacao["seguro"]
+                                total_descontos += locacao["valor_desconto"]
+                                total_final += locacao["total_final"]
+
+                        print("\n--- Totais ---")
+                        print(f"Quantidade de locacoes: {len(sistema['locacoes'])}")
+                        print(f"Valor total das locacoes (antes dos descontos): R$ {total_locacoes:.2f}")
+                        print(f"Valor total dos seguros: R$ {total_seguros:.2f}")
+                        print(f"Valor total dos descontos: R$ {total_descontos:.2f}")
+                        print(f"Valor final das locacoes: R$ {total_final:.2f}")
+
+                else:
+                        print("\nO cliente nao alugou um veiculo.")
+
+                print("===========================================\n")
+
 
         elif opcao == "0":
                 executando = False
